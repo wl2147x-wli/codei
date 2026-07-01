@@ -1,0 +1,50 @@
+[runtime]
+workspace = "workspace"
+
+[llm]
+provider = "local-subagent"
+model = ""
+api_key = ""
+base_url = ""
+
+[agent]
+name = "CodeI"
+max_iterations = 8
+history_window = 20
+
+[memory]
+enabled = true
+engine = "markdown"
+path = "workspace/memory"
+
+[tools]
+tool_search_enabled = true
+
+[channels.cli]
+enabled = true
+
+[plugins]
+enabled = ["memory_default", "shell_safety"]
+
+[subagent]
+enabled = true
+root = "../skills"
+default_profile = "codei-rfc-auditor"
+max_concurrent = 1
+
+[proactive]
+enabled = false
+interval_seconds = 60
+cooldown_seconds = 300
+chat_id = "local"
+message = "local subagent mode"
+
+[mcp]
+enabled = false
+
+[[mcp.servers]]
+name = "demo"
+transport = "stdio"
+command = "python"
+args = ["path/to/server.py"]
+enabled = false

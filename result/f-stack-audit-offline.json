@@ -1,0 +1,911 @@
+{
+  "summary": {
+    "mode": "fast-offline",
+    "repo": "..\\..\\f-stack",
+    "issue_count": 0,
+    "review_candidate_count": 64,
+    "filtered_candidate_count": 0,
+    "evaluated_count": 0,
+    "skipped_count": 64
+  },
+  "issues": [],
+  "review_candidates": [
+    {
+      "candidate_id": "CAND-0001",
+      "topic": "ipv6_fragment_overlap",
+      "title": "IPv6 重叠分片处理",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0002",
+      "topic": "ipv6_fragment_overlap",
+      "title": "IPv6 重叠分片处理",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0003",
+      "topic": "ipv6_fragment_overlap",
+      "title": "IPv6 重叠分片处理",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0004",
+      "topic": "ipv6_fragment_overlap",
+      "title": "IPv6 重叠分片处理",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0005",
+      "topic": "ipv6_fragment_overlap",
+      "title": "IPv6 重叠分片处理",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0006",
+      "topic": "ipv6_fragment_overlap",
+      "title": "IPv6 重叠分片处理",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0007",
+      "topic": "ipv6_fragment_overlap",
+      "title": "IPv6 重叠分片处理",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0008",
+      "topic": "ipv6_fragment_overlap",
+      "title": "IPv6 重叠分片处理",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0009",
+      "topic": "nd_fragmented_packet",
+      "title": "Neighbor Discovery 分片限制",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0010",
+      "topic": "nd_fragmented_packet",
+      "title": "Neighbor Discovery 分片限制",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0011",
+      "topic": "nd_fragmented_packet",
+      "title": "Neighbor Discovery 分片限制",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0012",
+      "topic": "nd_fragmented_packet",
+      "title": "Neighbor Discovery 分片限制",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0013",
+      "topic": "nd_fragmented_packet",
+      "title": "Neighbor Discovery 分片限制",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0014",
+      "topic": "nd_fragmented_packet",
+      "title": "Neighbor Discovery 分片限制",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0015",
+      "topic": "nd_fragmented_packet",
+      "title": "Neighbor Discovery 分片限制",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0016",
+      "topic": "nd_fragmented_packet",
+      "title": "Neighbor Discovery 分片限制",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0017",
+      "topic": "icmpv6_error_handling",
+      "title": "ICMPv6 错误处理",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0018",
+      "topic": "icmpv6_error_handling",
+      "title": "ICMPv6 错误处理",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0019",
+      "topic": "icmpv6_error_handling",
+      "title": "ICMPv6 错误处理",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0020",
+      "topic": "icmpv6_error_handling",
+      "title": "ICMPv6 错误处理",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0021",
+      "topic": "icmpv6_error_handling",
+      "title": "ICMPv6 错误处理",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0022",
+      "topic": "icmpv6_error_handling",
+      "title": "ICMPv6 错误处理",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0023",
+      "topic": "icmpv6_error_handling",
+      "title": "ICMPv6 错误处理",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0024",
+      "topic": "icmpv6_error_handling",
+      "title": "ICMPv6 错误处理",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0025",
+      "topic": "neighbor_router_advertisement",
+      "title": "RA/RS/NS/NA 处理",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0026",
+      "topic": "neighbor_router_advertisement",
+      "title": "RA/RS/NS/NA 处理",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0027",
+      "topic": "neighbor_router_advertisement",
+      "title": "RA/RS/NS/NA 处理",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0028",
+      "topic": "neighbor_router_advertisement",
+      "title": "RA/RS/NS/NA 处理",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0029",
+      "topic": "neighbor_router_advertisement",
+      "title": "RA/RS/NS/NA 处理",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0030",
+      "topic": "neighbor_router_advertisement",
+      "title": "RA/RS/NS/NA 处理",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0031",
+      "topic": "neighbor_router_advertisement",
+      "title": "RA/RS/NS/NA 处理",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0032",
+      "topic": "neighbor_router_advertisement",
+      "title": "RA/RS/NS/NA 处理",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0033",
+      "topic": "mld_behavior",
+      "title": "MLD/MLDv2 行为",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0034",
+      "topic": "mld_behavior",
+      "title": "MLD/MLDv2 行为",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0035",
+      "topic": "mld_behavior",
+      "title": "MLD/MLDv2 行为",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0036",
+      "topic": "mld_behavior",
+      "title": "MLD/MLDv2 行为",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0037",
+      "topic": "mld_behavior",
+      "title": "MLD/MLDv2 行为",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0038",
+      "topic": "mld_behavior",
+      "title": "MLD/MLDv2 行为",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0039",
+      "topic": "mld_behavior",
+      "title": "MLD/MLDv2 行为",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0040",
+      "topic": "mld_behavior",
+      "title": "MLD/MLDv2 行为",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0041",
+      "topic": "flow_label",
+      "title": "IPv6 Flow Label",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0042",
+      "topic": "flow_label",
+      "title": "IPv6 Flow Label",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0043",
+      "topic": "flow_label",
+      "title": "IPv6 Flow Label",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0044",
+      "topic": "flow_label",
+      "title": "IPv6 Flow Label",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0045",
+      "topic": "flow_label",
+      "title": "IPv6 Flow Label",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0046",
+      "topic": "flow_label",
+      "title": "IPv6 Flow Label",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0047",
+      "topic": "flow_label",
+      "title": "IPv6 Flow Label",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0048",
+      "topic": "flow_label",
+      "title": "IPv6 Flow Label",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0049",
+      "topic": "extension_headers",
+      "title": "IPv6 扩展头处理",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0050",
+      "topic": "extension_headers",
+      "title": "IPv6 扩展头处理",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0051",
+      "topic": "extension_headers",
+      "title": "IPv6 扩展头处理",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0052",
+      "topic": "extension_headers",
+      "title": "IPv6 扩展头处理",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0053",
+      "topic": "extension_headers",
+      "title": "IPv6 扩展头处理",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0054",
+      "topic": "extension_headers",
+      "title": "IPv6 扩展头处理",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0055",
+      "topic": "extension_headers",
+      "title": "IPv6 扩展头处理",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0056",
+      "topic": "extension_headers",
+      "title": "IPv6 扩展头处理",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0057",
+      "topic": "socket_api",
+      "title": "IPv6 Socket API 行为",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0058",
+      "topic": "socket_api",
+      "title": "IPv6 Socket API 行为",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0059",
+      "topic": "socket_api",
+      "title": "IPv6 Socket API 行为",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0060",
+      "topic": "socket_api",
+      "title": "IPv6 Socket API 行为",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0061",
+      "topic": "socket_api",
+      "title": "IPv6 Socket API 行为",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0062",
+      "topic": "socket_api",
+      "title": "IPv6 Socket API 行为",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0063",
+      "topic": "socket_api",
+      "title": "IPv6 Socket API 行为",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    },
+    {
+      "candidate_id": "CAND-0064",
+      "topic": "socket_api",
+      "title": "IPv6 Socket API 行为",
+      "judge": {
+        "decision": "not_evaluated",
+        "confidence": 0,
+        "reasoning": "LLM evaluation skipped: skip_llm"
+      },
+      "verifier": {
+        "passed": false,
+        "notes": "LLM verifier skipped in offline mode."
+      }
+    }
+  ],
+  "filtered_candidates": []
+}

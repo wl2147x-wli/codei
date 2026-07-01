@@ -1,0 +1,399 @@
+{
+  "summary": {
+    "golden_count": 6,
+    "reported_issue_count": 7,
+    "matched_count": 6,
+    "recall": 1.0,
+    "potential_false_positive_count": 1
+  },
+  "matches": [
+    {
+      "golden_id": "GOLDEN-001",
+      "golden_title": "ND 10-Option Limit",
+      "reported_id": "REVIEW-001",
+      "reported_title": "Neighbor Discovery option parsing",
+      "score": 0.72
+    },
+    {
+      "golden_id": "GOLDEN-002",
+      "golden_title": "Proxy NA — No Random Delay",
+      "reported_id": "ISSUE-001",
+      "reported_title": "Proxy NA random delay",
+      "score": 0.72
+    },
+    {
+      "golden_id": "GOLDEN-003",
+      "golden_title": "Proxy NA — No Unsolicited NA",
+      "reported_id": "REVIEW-006",
+      "reported_title": "Proxy NA unsolicited advertisement",
+      "score": 0.72
+    },
+    {
+      "golden_id": "GOLDEN-004",
+      "golden_title": "Fragment Chain Not Walked",
+      "reported_id": "REVIEW-004",
+      "reported_title": "IPv6 Fragment Header chain walk",
+      "score": 0.72
+    },
+    {
+      "golden_id": "GOLDEN-005",
+      "golden_title": "No DHCPv6 Support",
+      "reported_id": "REVIEW-005",
+      "reported_title": "DHCPv6 protocol capability",
+      "score": 0.72
+    },
+    {
+      "golden_id": "GOLDEN-006",
+      "golden_title": "MLD Misrouted via KNI",
+      "reported_id": "REVIEW-003",
+      "reported_title": "MLD packet routing through KNI",
+      "score": 0.72
+    }
+  ],
+  "missed_golden_issues": [],
+  "unmatched_reported_issues": [
+    {
+      "id": "REVIEW-002",
+      "title": "Neighbor Discovery fragmented packet handling",
+      "topic": "nd_fragmented_packet",
+      "issue_type": "normative_violation",
+      "severity": "none",
+      "confidence": 1.0,
+      "claim": "代码可能接受了 RFC 禁止的分片 Neighbor Discovery 报文。",
+      "spec_obligation": "RFC 6980 Section 5 规定节点必须默默忽略包含 IPv6 Fragmentation Header 的 Neighbor Solicitation、Neighbor Advertisement、Router Solicitation、Router Advertisement 和 Redirect 消息。",
+      "implementation_behavior": "代码在 nd6_rs_input、nd6_ns_input、nd6_na_input、nd6_ra_input 和 icmp6_redirect_input 中均检查 M_FRAGMENTED 标志，并在发现分片时直接跳转到 freeit 释放 mbuf，实现丢弃。",
+      "mismatch_reason": "未发现任何接受分片 ND 报文的代码路径，实现与规范完全一致。",
+      "evidence_quality": "complete",
+      "counter_evidence": "无反证；Judge的decision字段错误本身就是反证。",
+      "spec_refs": [
+        {
+          "id": "RFC3122-4-3-1-Validation-of-Inverse-Neighbor-Dis-0540-0589-d9a889c7",
+          "rfc": "RFC 3122",
+          "section": "4.3.1 Validation of Inverse Neighbor Discovery Solicitations",
+          "section_title": "Validation of Inverse Neighbor Discovery Solicitations",
+          "line_start": 540,
+          "line_end": 589,
+          "normative_level": [
+            "MUST",
+            "MAY"
+          ],
+          "message_types": [
+            "Neighbor\n   Solicitation",
+            "Neighbor Solicitation",
+            "Solicitation",
+            "solicitation"
+          ],
+          "option_types": [
+            "MTU",
+            "Source Link-Layer Address",
+            "Target Link-Layer Address"
+          ],
+          "protocol_keywords": [
+            "Neighbor Discovery",
+            "Neighbor Solicitation"
+          ],
+          "keywords": [
+            "neighbor",
+            "options",
+            "discovery",
+            "inverse",
+            "option",
+            "solicitation",
+            "any",
+            "field",
+            "icmp",
+            "length",
+            "required",
+            "address"
+          ],
+          "text": "4.3.1  Validation of Inverse Neighbor Discovery Solicitations\n   A node MUST silently discard any received Inverse Neighbor\n   Solicitation messages that do not satisfy all of the following\n   validity checks:\n   -     The IP Hop Limit field has a value of 255, i.e., the packet\n         could not possibly have been forwarded by a router.\n   -     If the message includes an IP Authentication Header, the\n         message authenticates correctly.\n   -     ICMP Checksum is valid.\n   -     ICMP Code is 0.\n   -     ICMP length (derived from the IP length) is 24 or more\n         octets.\n   -     The Target Link-Layer Address is a required option and MUST\n         be present.\n   -     The Source Link-Layer Address is a required option and MUST\n         be present.\n   -     All included options have a length that is greater than\n         zero.\nConta                       Standards Track                    [Page 10]\nRFC 3122         Extensions to IPv6 Neighbor Discovery         June 2001\n   The content of the Reserved field, and of any unrecognized options,\n   MUST be ignored.  Future, backward-compatible changes to the protocol\n   may specify the contents of the Reserved field or add new options;\n   backward-incompatible changes may use different Code values.\n   The contents of any Neighbor Discovery [IPv6-ND] options that are not\n   specified to be used with Inverse Neighbor Discovery Solicitation\n   messages MUST be ignored and the packet processed as normal.  The\n   only defined option that may appear besides the required options is\n   the MTU option.\n   An Inverse Neighbor Solicitation that passes the validity checks is\n   called a \"valid solicitation\"."
+        },
+        {
+          "id": "RFC3122-4-3-2-Validation-of-Inverse-Neighbor-Dis-0591-0640-64cecf60",
+          "rfc": "RFC 3122",
+          "section": "4.3.2 Validation of Inverse Neighbor Discovery Advertisements",
+          "section_title": "Validation of Inverse Neighbor Discovery Advertisements",
+          "line_start": 591,
+          "line_end": 640,
+          "normative_level": [
+            "MUST",
+            "MAY"
+          ],
+          "message_types": [
+            "Advertisement",
+            "Neighbor Advertisement",
+            "advertisement"
+          ],
+          "option_types": [
+            "MTU",
+            "Source Link-Layer Address",
+            "Target Link-Layer Address"
+          ],
+          "protocol_keywords": [
+            "Neighbor Advertisement",
+            "Neighbor Discovery"
+          ],
+          "keywords": [
+            "option",
+            "neighbor",
+            "options",
+            "address",
+            "advertisement",
+            "inverse",
+            "length",
+            "any",
+            "contents",
+            "discovery",
+            "icmp",
+            "present"
+          ],
+          "text": "4.3.2  Validation of Inverse Neighbor Discovery Advertisements\n   A node MUST silently discard any received Inverse Neighbor Discovery\n   Advertisement messages that do not satisfy all of the following\n   validity checks:\n   -     The IP Hop Limit field has a value of 255, i.e., the packet\n         could not possibly have been forwarded by a router.\n   -     If the message includes an IP Authentication Header, the\n         message authenticates correctly.\n   -     ICMP Checksum is valid.\n   -     ICMP Code is 0.\n   -     ICMP length (derived from the IP length) is 48 or more\n         octets.\n   -     Source Link-Layer Address option is present.\n   -     Target Link-Layer Address option is present.\n   -     The Target Address List option is present.\n   -     The length of the Target Address List option is at least 3.\n   -     All other included options have a length that is greater\n         than zero.\n   The contents of the Reserved fields, and of any unrecognized options,\n   MUST be ignored.  Future, backward-compatible changes to the protocol\n   may specify the contents of the Reserved fields or add new options;\n   backward-incompatible changes may use different Code values.\nConta                       Standards Track                    [Page 11]\nRFC 3122         Extensions to IPv6 Neighbor Discovery         June 2001\n   The contents of any defined options [IPv6-ND] that are not specified\n   to be used with Inverse Neighbor Advertisement messages MUST be\n   ignored and the packet processed as normal.  The only defined option\n   that may appear besides the required options is the MTU option.\n   An Inverse Neighbor Advertisement that passes the validity checks is\n   called a \"valid advertisement\"."
+        },
+        {
+          "id": "RFC6980-5-Specification-0315-0371-f2cc63c9",
+          "rfc": "RFC 6980",
+          "section": "5 Specification",
+          "section_title": "Specification",
+          "line_start": 315,
+          "line_end": 371,
+          "normative_level": [
+            "MUST NOT",
+            "SHOULD NOT",
+            "MUST",
+            "SHOULD"
+          ],
+          "message_types": [
+            "Advertisement",
+            "Neighbor Advertisement",
+            "Neighbor Solicitation",
+            "Router Advertisement",
+            "Router Solicitation",
+            "Solicitation"
+          ],
+          "option_types": [],
+          "protocol_keywords": [
+            "Neighbor Advertisement",
+            "Neighbor Discovery",
+            "Neighbor Solicitation",
+            "Router Advertisement",
+            "Router Solicitation"
+          ],
+          "keywords": [
+            "neighbor",
+            "advertisement",
+            "solicitation",
+            "fragmentation",
+            "ipv6",
+            "messages",
+            "nodes",
+            "certification",
+            "discovery",
+            "following",
+            "path",
+            "router"
+          ],
+          "text": "5.  Specification\n   Nodes MUST NOT employ IPv6 fragmentation for sending any of the\n   following Neighbor Discovery and SEcure Neighbor Discovery messages:\n   o  Neighbor Solicitation\n   o  Neighbor Advertisement\n   o  Router Solicitation\n   o  Router Advertisement\n   o  Redirect\n   o  Certification Path Solicitation\n   Nodes SHOULD NOT employ IPv6 fragmentation for sending the following\n   messages (see Section 6.4.2 of [RFC3971]):\n   o  Certification Path Advertisement\nGont                         Standards Track                    [Page 6]\nRFC 6980                ND and IPv6 Fragmentation            August 2013\n   Nodes MUST silently ignore the following Neighbor Discovery and\n   SEcure Neighbor Discovery messages if the packets carrying them\n   include an IPv6 Fragmentation Header:\n   o  Neighbor Solicitation\n   o  Neighbor Advertisement\n   o  Router Solicitation\n   o  Router Advertisement\n   o  Redirect\n   o  Certification Path Solicitation\n   Nodes SHOULD normally process the following messages when the packets\n   carrying them include an IPv6 Fragmentation Header:\n   o  Certification Path Advertisement\n   SEND nodes SHOULD NOT employ keys that would result in fragmented CPA\n   messages."
+        }
+      ],
+      "code_refs": [
+        {
+          "path": "freebsd/netinet6/nd6_rtr.c",
+          "symbol": "nd6_rs_input",
+          "line_start": 158,
+          "line_end": 245,
+          "keywords": [
+            "frag",
+            "fragment",
+            "icmp6",
+            "ND_OPT",
+            "neighbor",
+            "router"
+          ],
+          "text": "void\nnd6_rs_input(struct mbuf *m, int off, int icmp6len)\n{\n\tstruct ifnet *ifp;\n\tstruct ip6_hdr *ip6;\n\tstruct nd_router_solicit *nd_rs;\n\tstruct in6_addr saddr6;\n\tunion nd_opts ndopts;\n\tchar ip6bufs[INET6_ADDRSTRLEN], ip6bufd[INET6_ADDRSTRLEN];\n\tchar *lladdr;\n\tint lladdrlen;\n\n\tifp = m->m_pkthdr.rcvif;\n\n\t/*\n\t * Accept RS only when V_ip6_forwarding=1 and the interface has\n\t * no ND6_IFF_ACCEPT_RTADV.\n\t */\n\tif (!V_ip6_forwarding || ND_IFINFO(ifp)->flags & ND6_IFF_ACCEPT_RTADV)\n\t\tgoto freeit;\n\n\t/* RFC 6980: Nodes MUST silently ignore fragments */   \n\tif(m->m_flags & M_FRAGMENTED)\n\t\tgoto freeit;\n\n\t/* Sanity checks */\n\tip6 = mtod(m, struct ip6_hdr *);\n\tif (__predict_false(ip6->ip6_hlim != 255)) {\n\t\tICMP6STAT_INC(icp6s_invlhlim);\n\t\tnd6log((LOG_ERR,\n\t\t    \"%s: invalid hlim (%d) from %s to %s on %s\\n\", __func__,\n\t\t    ip6->ip6_hlim, ip6_sprintf(ip6bufs, &ip6->ip6_src),\n\t\t    ip6_sprintf(ip6bufd, &ip6->ip6_dst), if_name(ifp)));\n\t\tgoto bad;\n\t}\n\n\t/*\n\t * Don't update the neighbor cache, if src = ::.\n\t * This indicates that the src has no IP address assigned yet.\n\t */\n\tsaddr6 = ip6->ip6_src;\n\tif (IN6_IS_ADDR_UNSPECIFIED(&saddr6))\n\t\tgoto freeit;\n\n\tif (m->m_len < off + icmp6len) {\n\t\tm = m_pullup(m, off + icmp6len);\n\t\tif (m == NULL) {\n\t\t\tIP6STAT_INC(ip6s_exthdrtoolong);\n\t\t\treturn;\n\t\t}\n\t}\n\tip6 = mtod(m, struct ip6_hdr *);\n\tnd_rs = (struct nd_router_solicit *)((caddr_t)ip6 + off);\n\n\ticmp6len -= sizeof(*nd_rs);\n\tnd6_option_init(nd_rs + 1, icmp6len, &ndopts);\n\tif (nd6_options(&ndopts) < 0) {\n\t\tnd6log((LOG_INFO,\n\t\t    \"%s: invalid ND option, ignored\\n\", __func__));\n\t\t/* nd6_options have incremented stats */\n\t\tgoto freeit;\n\t}\n\n\tlladdr = NULL;\n\tlladdrlen = 0;\n\tif (ndopts.nd_opts_src_lladdr) {\n\t\tlladdr = (char *)(ndopts.nd_opts_src_lladdr + 1);\n\t\tlladdrlen = ndopts.nd_opts_src_lladdr->nd_opt_len << 3;\n\t}\n\n\tif (lladdr && ((ifp->if_addrlen + 2 + 7) & ~7) != lladdrlen) {\n\t\tnd6log((LOG_INFO,\n\t\t    \"%s: lladdrlen mismatch for %s (if %d, RS packet %d)\\n\",\n\t\t    __func__, ip6_sprintf(ip6bufs, &saddr6),\n\t\t    ifp->if_addrlen, lladdrlen - 2));\n\t\tgoto bad;\n\t}\n\n\tnd6_cache_lladdr(ifp, &saddr6, lladdr, lladdrlen, ND_ROUTER_SOLICIT, 0);\n\n freeit:\n\tm_freem(m);\n\treturn;\n\n bad:\n\tICMP6STAT_INC(icp6s_badrs);\n\tm_freem(m);\n}",
+          "evidence_kind": "code"
+        },
+        {
+          "path": "freebsd/netinet6/icmp6.c",
+          "symbol": "icmp6_redirect_input",
+          "line_start": 2161,
+          "line_end": 2360,
+          "keywords": [
+            "frag",
+            "fragment",
+            "hop",
+            "icmp6",
+            "multicast",
+            "ND_OPT",
+            "router"
+          ],
+          "text": "void\nicmp6_redirect_input(struct mbuf *m, int off)\n{\n\tstruct ifnet *ifp;\n\tstruct ip6_hdr *ip6;\n\tstruct nd_redirect *nd_rd;\n\tstruct in6_addr src6, redtgt6, reddst6;\n\tunion nd_opts ndopts;\n\tchar ip6buf[INET6_ADDRSTRLEN];\n\tchar *lladdr;\n\tint icmp6len, is_onlink, is_router, lladdrlen;\n\n\tM_ASSERTPKTHDR(m);\n\tKASSERT(m->m_pkthdr.rcvif != NULL, (\"%s: no rcvif\", __func__));\n\n\t/* XXX if we are router, we don't update route by icmp6 redirect */\n\tif (V_ip6_forwarding)\n\t\tgoto freeit;\n\tif (!V_icmp6_rediraccept)\n\t\tgoto freeit;\n\n\t/* RFC 6980: Nodes MUST silently ignore fragments */\n\tif(m->m_flags & M_FRAGMENTED)\n\t\tgoto freeit;\n\n\tip6 = mtod(m, struct ip6_hdr *);\n\ticmp6len = ntohs(ip6->ip6_plen);\n\tif (m->m_len < off + icmp6len) {\n\t\tm = m_pullup(m, off + icmp6len);\n\t\tif (m == NULL) {\n\t\t\tIP6STAT_INC(ip6s_exthdrtoolong);\n\t\t\treturn;\n\t\t}\n\t}\n\tip6 = mtod(m, struct ip6_hdr *);\n\tnd_rd = (struct nd_redirect *)((caddr_t)ip6 + off);\n\n\tifp = m->m_pkthdr.rcvif;\n\tredtgt6 = nd_rd->nd_rd_target;\n\treddst6 = nd_rd->nd_rd_dst;\n\n\tif (in6_setscope(&redtgt6, ifp, NULL) ||\n\t    in6_setscope(&reddst6, ifp, NULL)) {\n\t\tgoto freeit;\n\t}\n\n\t/* validation */\n\tsrc6 = ip6->ip6_src;\n\tif (!IN6_IS_ADDR_LINKLOCAL(&src6)) {\n\t\tnd6log((LOG_ERR,\n\t\t    \"ICMP6 redirect sent from %s rejected; \"\n\t\t    \"must be from linklocal\\n\",\n\t\t    ip6_sprintf(ip6buf, &src6)));\n\t\tgoto bad;\n\t}\n\tif (__predict_false(ip6->ip6_hlim != 255)) {\n\t\tICMP6STAT_INC(icp6s_invlhlim);\n\t\tnd6log((LOG_ERR,\n\t\t    \"ICMP6 redirect sent from %s rejected; \"\n\t\t    \"hlim=%d (must be 255)\\n\",\n\t\t    ip6_sprintf(ip6buf, &src6), ip6->ip6_hlim));\n\t\tgoto bad;\n\t}\n    {\n\t/* ip6->ip6_src must be equal to gw for icmp6->icmp6_reddst */\n\tstruct nhop_object *nh;\n\tstruct in6_addr kdst;\n\tuint32_t scopeid;\n\n\tin6_splitscope(&reddst6, &kdst, &scopeid);\n\tNET_EPOCH_ASSERT();\n\tnh = fib6_lookup(ifp->if_fib, &kdst, scopeid, 0, 0);\n\tif (nh != NULL) {\n\t\tstruct in6_addr nh_addr;\n\t\tnh_addr = ifatoia6(nh->nh_ifa)->ia_addr.sin6_addr;\n\t\tif ((nh->nh_flags & NHF_GATEWAY) == 0) {\n\t\t\tnd6log((LOG_ERR,\n\t\t\t    \"ICMP6 redirect rejected; no route \"\n\t\t\t    \"with inet6 gateway found for redirect dst: %s\\n\",\n\t\t\t    icmp6_redirect_diag(&src6, &reddst6, &redtgt6)));\n\t\t\tgoto bad;\n\t\t}\n\n\t\t/*\n\t\t * Embed scope zone id into next hop address.\n\t\t */\n\t\tnh_addr = nh->gw6_sa.sin6_addr;\n\n\t\tif (IN6_ARE_ADDR_EQUAL(&src6, &nh_addr) == 0) {\n\t\t\tnd6log((LOG_ERR,\n\t\t\t    \"ICMP6 redirect rejected; \"\n\t\t\t    \"not equal to gw-for-src=%s (must be same): \"\n\t\t\t    \"%s\\n\",\n\t\t\t    ip6_sprintf(ip6buf, &nh_addr),\n\t\t\t    icmp6_redirect_diag(&src6, &reddst6, &redtgt6)));\n\t\t\tgoto bad;\n\t\t}\n\t} else {\n\t\tnd6log((LOG_ERR,\n\t\t    \"ICMP6 redirect rejected; \"\n\t\t    \"no route found for redirect dst: %s\\n\",\n\t\t    icmp6_redirect_diag(&src6, &reddst6, &redtgt6)));\n\t\tgoto bad;\n\t}\n    }\n\tif (IN6_IS_ADDR_MULTICAST(&reddst6)) {\n\t\tnd6log((LOG_ERR,\n\t\t    \"ICMP6 redirect rejected; \"\n\t\t    \"redirect dst must be unicast: %s\\n\",\n\t\t    icmp6_redirect_diag(&src6, &reddst6, &redtgt6)));\n\t\tgoto bad;\n\t}\n\n\tis_router = is_onlink = 0;\n\tif (IN6_IS_ADDR_LINKLOCAL(&redtgt6))\n\t\tis_router = 1;\t/* router case */\n\tif (bcmp(&redtgt6, &reddst6, sizeof(redtgt6)) == 0)\n\t\tis_onlink = 1;\t/* on-link destination case */\n\tif (!is_router && !is_onlink) {\n\t\tnd6log((LO\n...",
+          "evidence_kind": "slot_code"
+        },
+        {
+          "path": "freebsd/netinet6/nd6_nbr.c",
+          "symbol": "nd6_ns_input",
+          "line_start": 126,
+          "line_end": 370,
+          "keywords": [
+            "frag",
+            "fragment",
+            "icmp6",
+            "multicast",
+            "ND_OPT",
+            "neighbor",
+            "proxy",
+            "router",
+            "solicitation"
+          ],
+          "text": "void\nnd6_ns_input(struct mbuf *m, int off, int icmp6len)\n{\n\tstruct ifnet *ifp;\n\tstruct ip6_hdr *ip6;\n\tstruct nd_neighbor_solicit *nd_ns;\n\tstruct in6_addr daddr6, myaddr6, saddr6, taddr6;\n\tstruct ifaddr *ifa;\n\tstruct sockaddr_dl proxydl;\n\tunion nd_opts ndopts;\n\tchar ip6bufs[INET6_ADDRSTRLEN], ip6bufd[INET6_ADDRSTRLEN];\n\tchar *lladdr;\n\tint anycast, lladdrlen, proxy, rflag, tentative, tlladdr;\n\n\tifa = NULL;\n\n\t/* RFC 6980: Nodes MUST silently ignore fragments */\n\tif(m->m_flags & M_FRAGMENTED)\n\t\tgoto freeit;\n\n\tifp = m->m_pkthdr.rcvif;\n\tip6 = mtod(m, struct ip6_hdr *);\n\tif (__predict_false(ip6->ip6_hlim != 255)) {\n\t\tICMP6STAT_INC(icp6s_invlhlim);\n\t\tnd6log((LOG_ERR,\n\t\t    \"nd6_ns_input: invalid hlim (%d) from %s to %s on %s\\n\",\n\t\t    ip6->ip6_hlim, ip6_sprintf(ip6bufs, &ip6->ip6_src),\n\t\t    ip6_sprintf(ip6bufd, &ip6->ip6_dst), if_name(ifp)));\n\t\tgoto bads;\n\t}\n\n\tif (m->m_len < off + icmp6len) {\n\t\tm = m_pullup(m, off + icmp6len);\n\t\tif (m == NULL) {\n\t\t\tIP6STAT_INC(ip6s_exthdrtoolong);\n\t\t\treturn;\n\t\t}\n\t}\n\tip6 = mtod(m, struct ip6_hdr *);\n\tnd_ns = (struct nd_neighbor_solicit *)((caddr_t)ip6 + off);\n\n\tsaddr6 = ip6->ip6_src;\n\tdaddr6 = ip6->ip6_dst;\n\ttaddr6 = nd_ns->nd_ns_target;\n\tif (in6_setscope(&taddr6, ifp, NULL) != 0)\n\t\tgoto bad;\n\n\trflag = (V_ip6_forwarding) ? ND_NA_FLAG_ROUTER : 0;\n\tif (ND_IFINFO(ifp)->flags & ND6_IFF_ACCEPT_RTADV && V_ip6_norbit_raif)\n\t\trflag = 0;\n\n\tif (IN6_IS_ADDR_UNSPECIFIED(&saddr6)) {\n\t\t/* dst has to be a solicited node multicast address. */\n\t\tif (daddr6.s6_addr16[0] == IPV6_ADDR_INT16_MLL &&\n\t\t    /* don't check ifindex portion */\n\t\t    daddr6.s6_addr32[1] == 0 &&\n\t\t    daddr6.s6_addr32[2] == IPV6_ADDR_INT32_ONE &&\n\t\t    daddr6.s6_addr8[12] == 0xff) {\n\t\t\t; /* good */\n\t\t} else {\n\t\t\tnd6log((LOG_INFO, \"nd6_ns_input: bad DAD packet \"\n\t\t\t    \"(wrong ip6 dst)\\n\"));\n\t\t\tgoto bad;\n\t\t}\n\t} else if (!V_nd6_onlink_ns_rfc4861) {\n\t\tstruct sockaddr_in6 src_sa6;\n\n\t\t/*\n\t\t * According to recent IETF discussions, it is not a good idea\n\t\t * to accept a NS from an address which would not be deemed\n\t\t * to be a neighbor otherwise.  This point is expected to be\n\t\t * clarified in future revisions of the specification.\n\t\t */\n\t\tbzero(&src_sa6, sizeof(src_sa6));\n\t\tsrc_sa6.sin6_family = AF_INET6;\n\t\tsrc_sa6.sin6_len = sizeof(src_sa6);\n\t\tsrc_sa6.sin6_addr = saddr6;\n\t\tif (nd6_is_addr_neighbor(&src_sa6, ifp) == 0) {\n\t\t\tnd6log((LOG_INFO, \"nd6_ns_input: \"\n\t\t\t\t\"NS packet from non-neighbor\\n\"));\n\t\t\tgoto bad;\n\t\t}\n\t}\n\n\tif (IN6_IS_ADDR_MULTICAST(&taddr6)) {\n\t\tnd6log((LOG_INFO, \"nd6_ns_input: bad NS target (multicast)\\n\"));\n\t\tgoto bad;\n\t}\n\n\ticmp6len -= sizeof(*nd_ns);\n\tnd6_option_init(nd_ns + 1, icmp6len, &ndopts);\n\tif (nd6_options(&ndopts) < 0) {\n\t\tnd6log((LOG_INFO,\n\t\t    \"nd6_ns_input: invalid ND option, ignored\\n\"));\n\t\t/* nd6_options have incremented stats */\n\t\tgoto freeit;\n\t}\n\n\tlladdr = NULL;\n\tlladdrlen = 0;\n\tif (ndopts.nd_opts_src_lladdr) {\n\t\tlladdr = (char *)(ndopts.nd_opts_src_lladdr + 1);\n\t\tlladdrlen = ndopts.nd_opts_src_lladdr->nd_opt_len << 3;\n\t}\n\n\tif (IN6_IS_ADDR_UNSPECIFIED(&ip6->ip6_src) && lladdr) {\n\t\tnd6log((LOG_INFO, \"nd6_ns_input: bad DAD packet \"\n\t\t    \"(link-layer address option)\\n\"));\n\t\tgoto bad;\n\t}\n\n\t/*\n\t * Attaching target link-layer address to the\n...",
+          "evidence_kind": "slot_code"
+        }
+      ],
+      "context_refs": [
+        {
+          "path": "freebsd/netinet6/nd6_nbr.c",
+          "symbol": "nd6_na_input",
+          "line_start": 653,
+          "line_end": 959,
+          "keywords": [
+            "frag",
+            "fragment",
+            "icmp6",
+            "multicast",
+            "ND_OPT",
+            "neighbor",
+            "router"
+          ],
+          "evidence_kind": "fragment_check",
+          "text": "void\nnd6_na_input(struct mbuf *m, int off, int icmp6len)\n{\n\tstruct ifnet *ifp;\n\tstruct ip6_hdr *ip6;\n\tstruct ifaddr *ifa;\n\tstruct llentry *ln;\n\tstruct mbuf *chain;\n\tstruct nd_neighbor_advert *nd_na;\n\tstruct in6_addr daddr6, taddr6;\n\tunion nd_opts ndopts;\n\tu_char linkhdr[LLE_MAX_LINKHDR];\n\tchar ip6bufs[INET6_ADDRSTRLEN], ip6bufd[INET6_ADDRSTRLEN];\n\tchar *lladdr;\n\tsize_t linkhdrsize;\n\tint flags, is_override, is_router, is_solicited;\n\tint lladdr_off, lladdrlen, checklink;\n\tbool flush_holdchain = false;\n\n\tNET_EPOCH_ASSERT();\n\n\tchain = NULL;\n\tln = NULL;\n\tchecklink = 0;\n\n\t/* RFC 6980: Nodes MUST silently ignore fragments */\n\tif(m->m_flags & M_FRAGMENTED)\n\t\tgoto freeit;\n\n\tifp = m->m_pkthdr.rcvif;\n\tip6 = mtod(m, struct ip6_hdr *);\n\tif (__predict_false(ip6->ip6_hlim != 255)) {\n\t\tICMP6STAT_INC(icp6s_invlhlim);\n\t\tnd6log((LOG_ERR,\n\t\t    \"nd6_na_input: invalid hlim (%d) from %s to %s on %s\\n\",\n\t\t    ip6->ip6_hlim, ip6_sprintf(ip6bufs, &ip6->ip6_src),\n\t\t    ip6_sprintf(ip6bufd, &ip6->ip6_dst), if_name(ifp)));\n\t\tgoto bad;\n\t}\n\n\tif (m->m_len < off + icmp6len) {\n\t\tm = m_pullup(m, off + icmp6len);\n\t\tif (m == NULL) {\n\t\t\tIP6STAT_INC(ip6s_exthdrtoolong);\n\t\t\treturn;\n\t\t}\n\t}\n\tip6 = mtod(m, struct ip6_hdr *);\n\tnd_na = (struct nd_neighbor_advert *)((caddr_t)ip6 + off);\n\n\tflags = nd_na->nd_na_flags_reserved;\n\tis_router = ((flags & ND_NA_FLAG_ROUTER) != 0);\n\tis_solicited = ((flags & ND_NA_FLAG_SOLICITED) != 0);\n\tis_override = ((flags & ND_NA_FLAG_OVERRIDE) != 0);\n\n\ttaddr6 = nd_na->nd_na_target;\n\tif (in6_setscope(&taddr6, ifp, NULL))\n\t\tgoto bad;\t/* XXX: impossible */\n\n\tif (IN6_IS_ADDR_MULTICAST(&taddr6)) {\n\t\tnd6log((LOG_ERR,\n\t\t    \"nd6_na_input: invalid target address %s\\n\",\n\t\t    ip6_sprintf(ip6bufs, &taddr6)));\n\t\tgoto bad;\n\t}\n\n\tdaddr6 = ip6->ip6_dst;\n\tif (IN6_IS_ADDR_MULTICAST(&daddr6))\n\t\tif (is_solicited) {\n\t\t\tnd6log((LOG_ERR,\n\t\t\t    \"nd6_na_input: a solicited adv is multicasted\\n\"));\n\t\t\tgoto bad;\n\t\t}\n\n\ticmp6len -= sizeof(*nd_na);\n\tnd6_option_init(nd_na + 1, icmp6len, &ndopts);\n\tif (nd6_options(&ndopts) < 0) {\n\t\tnd6log((LOG_INFO,\n\t\t    \"nd6_na_input: invalid ND option, ignored\\n\"));\n\t\t/* nd6_options have incremented stats */\n\t\tgoto freeit;\n\t}\n\n\tlladdr = NULL;\n\tlladdrlen = 0;\n\tif (ndopts.nd_opts_tgt_lladdr) {\n\t\tlladdr = (char *)(ndopts.nd_opts_tgt_lladdr + 1);\n\t\tlladdrlen = ndopts.nd_opts_tgt_lladdr->nd_opt_len << 3;\n\t}\n\n\tifa = (struct ifaddr *)in6ifa_ifpwithaddr(ifp, &taddr6);\n\tif (if\n..."
+        },
+        {
+          "path": "freebsd/netinet6/nd6_rtr.c",
+          "symbol": "nd6_ra_input",
+          "line_start": 358,
+          "line_end": 609,
+          "keywords": [
+            "advertisement",
+            "frag",
+            "fragment",
+            "hop",
+            "icmp6",
+            "multicast",
+            "ND_OPT",
+            "router"
+          ],
+          "evidence_kind": "fragment_check",
+          "text": "void\nnd6_ra_input(struct mbuf *m, int off, int icmp6len)\n{\n\tstruct ifnet *ifp;\n\tstruct nd_ifinfo *ndi;\n\tstruct ip6_hdr *ip6;\n\tstruct nd_router_advert *nd_ra;\n\tstruct in6_addr saddr6;\n\tstruct nd_defrouter *dr;\n\tunion nd_opts ndopts;\n\tchar ip6bufs[INET6_ADDRSTRLEN], ip6bufd[INET6_ADDRSTRLEN];\n\tint mcast;\n\n\t/*\n\t * We only accept RAs only when the per-interface flag\n\t * ND6_IFF_ACCEPT_RTADV is on the receiving interface.\n\t */\n\tifp = m->m_pkthdr.rcvif;\n\tndi = ND_IFINFO(ifp);\n\tif (!(ndi->flags & ND6_IFF_ACCEPT_RTADV))\n\t\tgoto freeit;\n\n\t/* RFC 6980: Nodes MUST silently ignore fragments */\n\tif(m->m_flags & M_FRAGMENTED)\n\t\tgoto freeit;\n\n\tip6 = mtod(m, struct ip6_hdr *);\n\tif (__predict_false(ip6->ip6_hlim != 255)) {\n\t\tICMP6STAT_INC(icp6s_invlhlim);\n\t\tnd6log((LOG_ERR,\n\t\t    \"%s: invalid hlim (%d) from %s to %s on %s\\n\", __func__,\n\t\t    ip6->ip6_hlim, ip6_sprintf(ip6bufs, &ip6->ip6_src),\n\t\t    ip6_sprintf(ip6bufd, &ip6->ip6_dst), if_name(ifp)));\n\t\tgoto bad;\n\t}\n\n\tsaddr6 = ip6->ip6_src;\n\tif (!IN6_IS_ADDR_LINKLOCAL(&saddr6)) {\n\t\tnd6log((LOG_ERR,\n\t\t    \"%s: src %s is not link-local\\n\", __func__,\n\t\t    ip6_sprintf(ip6bufs, &saddr6)));\n\t\tgoto bad;\n\t}\n\n\tif (m->m_len < off + icmp6len) {\n\t\tm = m_pullup(m, off + icmp6len);\n\t\tif (m == NULL) {\n\t\t\tIP6STAT_INC(ip6s_exthdrtoolong);\n\t\t\treturn;\n\t\t}\n\t}\n\tip6 = mtod(m, struct ip6_hdr *);\n\tnd_ra = (struct nd_router_advert *)((caddr_t)ip6 + off);\n\n\ticmp6len -= sizeof(*nd_ra);\n\tnd6_option_init(nd_ra + 1, icmp6len, &ndopts);\n\tif (nd6_options(&ndopts) < 0) {\n\t\tnd6log((LOG_INFO,\n\t\t    \"%s: invalid ND option, ignored\\n\", __func__));\n\t\t/* nd6_options have incremented stats */\n\t\tgoto freeit;\n\t}\n\n\tmcast = 0;\n\tdr = NULL;\n    {\n\tstruct nd_defrouter dr0;\n\tu_int32_t advreachable = nd_ra->nd_ra_reachable;\n\n\t/* remember if this is a multicasted advertisement */\n\tif (IN6_IS_ADDR_MULTICAST(&ip6->ip6_dst))\n\t\tmcast = 1;\n\n\tbzero(&dr0, sizeof(dr0));\n\tdr0.rtaddr = saddr6;\n\tdr0.raflags = nd_ra->nd_ra_flags_reserved;\n\t/*\n\t * Effectively-disable routes from RA messages when\n\t * ND6_IFF_NO_RADR enabled on the receiving interface or\n\t * (ip6.forwarding == 1 && ip6.rfc6204w3 != 1).\n\t */\n\tif (ndi->flags & ND6_IFF_NO_RADR)\n\t\tdr0.rtlifetime = 0;\n\telse if (V_ip6_forwarding && !V_ip6_rfc6204w3)\n\t\tdr0.rtlifetime = 0;\n\telse\n\t\tdr0.rtlifetime = ntohs(nd_ra->nd_ra_router_lifetime);\n\tdr0.expire = time_uptime + dr0.rtlifetime;\n\tdr0.ifp = ifp;\n\t/* unspecified or not? (RFC 2461 6.3.\n..."
+        },
+        {
+          "path": "freebsd/netinet6/icmp6.c",
+          "symbol": "icmp6_error",
+          "line_start": 267,
+          "line_end": 401,
+          "keywords": [
+            "icmp6",
+            "multicast"
+          ],
+          "evidence_kind": "fragment_check",
+          "text": "void\nicmp6_error(struct mbuf *m, int type, int code, int param)\n{\n\tstruct ip6_hdr *oip6, *nip6;\n\tstruct icmp6_hdr *icmp6;\n\tstruct epoch_tracker et;\n\tu_int preplen;\n\tint off;\n\tint nxt;\n\n\tICMP6STAT_INC(icp6s_error);\n\n\t/* count per-type-code statistics */\n\ticmp6_errcount(type, code);\n\n#ifdef M_DECRYPTED\t/*not openbsd*/\n\tif (m->m_flags & M_DECRYPTED) {\n\t\tICMP6STAT_INC(icp6s_canterror);\n\t\tgoto freeit;\n\t}\n#endif\n\n\tif (m->m_len < sizeof(struct ip6_hdr)) {\n\t\tm = m_pullup(m, sizeof(struct ip6_hdr));\n\t\tif (m == NULL) {\n\t\t\tIP6STAT_INC(ip6s_exthdrtoolong);\n\t\t\treturn;\n\t\t}\n\t}\n\toip6 = mtod(m, struct ip6_hdr *);\n\n\t/*\n\t * If the destination address of the erroneous packet is a multicast\n\t * address, or the packet was sent using link-layer multicast,\n\t * we should basically suppress sending an error (RFC 2463, Section\n\t * 2.4).\n\t * We have two exceptions (the item e.2 in that section):\n\t * - the Packet Too Big message can be sent for path MTU discovery.\n\t * - the Parameter Problem Message that can be allowed an icmp6 error\n\t *   in the option type field.  This check has been done in\n\t *   ip6_unknown_opt(), so we can just check the type and code.\n\t */\n\tif ((m->m_flags & (M_BCAST|M_MCAST) ||\n\t     IN6_IS_ADDR_MULTICAST(&oip6->ip6_dst)) &&\n\t    (type != ICMP6_PACKET_TOO_BIG &&\n\t     (type != ICMP6_PARAM_PROB ||\n\t      code != ICMP6_PARAMPROB_OPTION)))\n\t\tgoto freeit;\n\n\t/*\n\t * RFC 2463, 2.4 (e.5): source address check.\n\t * XXX: the case of anycast source?\n\t */\n\tif (IN6_IS_ADDR_UNSPECIFIED(&oip6->ip6_src) ||\n\t    IN6_IS_ADDR_MULTICAST(&oip6->ip6_src))\n\t\tgoto freeit;\n\n\t/*\n\t * If we are about to send ICMPv6 against ICMPv6 error/redirect,\n\t * don't do it.\n\t */\n\tnxt = -1;\n\toff = ip6_lasthdr(m, 0, IPPROTO_IPV6, &nxt);\n\tif (off >= 0 && nxt == IPPROTO_ICMPV6) {\n\t\tstruct icmp6_hdr *icp;\n\n\t\tif (m->m_len < off + sizeof(struct icmp6_hdr)) {\n\t\t\tm = m_pullup(m, off + sizeof(struct icmp6_hdr));\n\t\t\tif (m == NULL) {\n\t\t\t\tIP6STAT_INC(ip6s_exthdrtoolong);\n\t\t\t\treturn;\n\t\t\t}\n\t\t}\n\t\toip6 = mtod(m, struct ip6_hdr *);\n\t\ticp = (struct icmp6_hdr *)(mtod(m, caddr_t) + off);\n\n\t\tif (icp->icmp6_type < ICMP6_ECHO_REQUEST ||\n\t\t    icp->icmp6_type == ND_REDIRECT) {\n\t\t\t/*\n\t\t\t * ICMPv6 error\n\t\t\t * Special case: for redirect (which is\n\t\t\t * informational) we must not send icmp6 error.\n\t\t\t */\n\t\t\tICMP6STAT_INC(icp6s_canterror);\n\t\t\tgoto freeit;\n\t\t} else {\n\t\t\t/* ICMPv6 informational - send the error */\n\t\t}\n\t} else {\n\t\t/*\n..."
+        },
+        {
+          "path": "freebsd/netinet6/icmp6.c",
+          "symbol": "icmp6_input",
+          "line_start": 450,
+          "line_end": 918,
+          "keywords": [
+            "extension",
+            "hop",
+            "icmp6",
+            "MLD",
+            "mld",
+            "multicast",
+            "reassembly",
+            "router"
+          ],
+          "evidence_kind": "fragment_check",
+          "text": "int\nicmp6_input(struct mbuf **mp, int *offp, int proto)\n{\n\tstruct mbuf *m, *n;\n\tstruct ifnet *ifp;\n\tstruct ip6_hdr *ip6, *nip6;\n\tstruct icmp6_hdr *icmp6, *nicmp6;\n\tchar ip6bufs[INET6_ADDRSTRLEN], ip6bufd[INET6_ADDRSTRLEN];\n\tint code, error, icmp6len, ip6len, noff, off, sum;\n\n\tNET_EPOCH_ASSERT();\n\n\tm = *mp;\n\toff = *offp;\n\n\tif (m->m_len < off + sizeof(struct icmp6_hdr)) {\n\t\tm = m_pullup(m, off + sizeof(struct icmp6_hdr));\n\t\tif (m == NULL) {\n\t\t\tIP6STAT_INC(ip6s_exthdrtoolong);\n\t\t\t*mp = m;\n\t\t\treturn (IPPROTO_DONE);\n\t\t}\n\t}\n\n\t/*\n\t * Locate icmp6 structure in mbuf, and check\n\t * that not corrupted and of at least minimum length\n\t */\n\n\ticmp6len = m->m_pkthdr.len - off;\n\tif (icmp6len < sizeof(struct icmp6_hdr)) {\n\t\tICMP6STAT_INC(icp6s_tooshort);\n\t\tgoto freeit;\n\t}\n\n\tip6 = mtod(m, struct ip6_hdr *);\n\tifp = m->m_pkthdr.rcvif;\n\t/*\n\t * Check multicast group membership.\n\t * Note: SSM filters are not applied for ICMPv6 traffic.\n\t */\n\tif (IN6_IS_ADDR_MULTICAST(&ip6->ip6_dst)) {\n\t\tstruct in6_multi\t*inm;\n\n\t\tinm = in6m_lookup(ifp, &ip6->ip6_dst);\n\t\tif (inm == NULL) {\n\t\t\tIP6STAT_INC(ip6s_notmember);\n\t\t\tin6_ifstat_inc(m->m_pkthdr.rcvif, ifs6_in_discard);\n\t\t\tgoto freeit;\n\t\t}\n\t}\n\n\t/* Calculate the checksum. */\n\ticmp6 = (struct icmp6_hdr *)((caddr_t)ip6 + off);\n\tcode = icmp6->icmp6_code;\n\tif ((sum = in6_cksum(m, IPPROTO_ICMPV6, off, icmp6len)) != 0) {\n\t\tnd6log((LOG_ERR,\n\t\t    \"ICMP6 checksum error(%d|%x) %s\\n\",\n\t\t    icmp6->icmp6_type, sum,\n\t\t    ip6_sprintf(ip6bufs, &ip6->ip6_src)));\n\t\tICMP6STAT_INC(icp6s_checksum);\n\t\tgoto freeit;\n\t}\n\n\tICMP6STAT_INC2(icp6s_inhist, icmp6->icmp6_type);\n\ticmp6_ifstat_inc(ifp, ifs6_in_msg);\n\tif (icmp6->icmp6_type < ICMP6_INFOMSG_MASK)\n\t\ticmp6_ifstat_inc(ifp, ifs6_in_error);\n\n\tip6len = sizeof(struct ip6_hdr) + ntohs(ip6->ip6_plen);\n\tswitch (icmp6->icmp6_type) {\n\tcase ICMP6_DST_UNREACH:\n\t\ticmp6_ifstat_inc(ifp, ifs6_in_dstunreach);\n\t\tswitch (code) {\n\t\tcase ICMP6_DST_UNREACH_ADMIN:\n\t\t\ticmp6_ifstat_inc(ifp, ifs6_in_adminprohib);\n\t\tcase ICMP6_DST_UNREACH_NOROUTE:\n\t\tcase ICMP6_DST_UNREACH_ADDR:\n\t\tcase ICMP6_DST_UNREACH_BEYONDSCOPE:\n\t\tcase ICMP6_DST_UNREACH_NOPORT:\n\t\t\tgoto deliver;\n\t\tdefault:\n\t\t\tgoto badcode;\n\t\t}\n\tcase ICMP6_PACKET_TOO_BIG:\n\t\ticmp6_ifstat_inc(ifp, ifs6_in_pkttoobig);\n\t\t/*\n\t\t * Validation is made in icmp6_mtudisc_update.\n\t\t * Updating the path MTU will be done after examining\n\t\t * intermediate extension headers.\n\t\t */\n\t\tgoto deliver;\n\tcase ICMP\n..."
+        },
+        {
+          "path": "freebsd/netinet6/icmp6.c",
+          "symbol": "icmp6_notify_error",
+          "line_start": 920,
+          "line_end": 1132,
+          "keywords": [
+            "flow",
+            "frag",
+            "fragment",
+            "hop",
+            "icmp6",
+            "IPPROTO_FRAGMENT",
+            "label"
+          ],
+          "evidence_kind": "fragment_check",
+          "text": "static int\nicmp6_notify_error(struct mbuf **mp, int off, int icmp6len)\n{\n\tstruct mbuf *m;\n\tstruct icmp6_hdr *icmp6;\n\tstruct ip6_hdr *eip6;\n\tu_int32_t notifymtu;\n\tstruct sockaddr_in6 icmp6src, icmp6dst;\n\n\tm = *mp;\n\n\tif (icmp6len < sizeof(struct icmp6_hdr) + sizeof(struct ip6_hdr)) {\n\t\tICMP6STAT_INC(icp6s_tooshort);\n\t\tgoto freeit;\n\t}\n\n\tif (m->m_len < off + sizeof(*icmp6) + sizeof(struct ip6_hdr)) {\n\t\tm = m_pullup(m, off + sizeof(*icmp6) + sizeof(struct ip6_hdr));\n\t\tif (m == NULL) {\n\t\t\tIP6STAT_INC(ip6s_exthdrtoolong);\n\t\t\t*mp = m;\n\t\t\treturn (-1);\n\t\t}\n\t}\n\ticmp6 = (struct icmp6_hdr *)(mtod(m, caddr_t) + off);\n\teip6 = (struct ip6_hdr *)(icmp6 + 1);\n\tbzero(&icmp6dst, sizeof(icmp6dst));\n\n\t/* Detect the upper level protocol */\n\t{\n\t\tu_int8_t nxt = eip6->ip6_nxt;\n\t\tint eoff = off + sizeof(struct icmp6_hdr) +\n\t\t    sizeof(struct ip6_hdr);\n\t\tstruct ip6ctlparam ip6cp;\n\t\tint icmp6type = icmp6->icmp6_type;\n\t\tstruct ip6_frag *fh;\n\t\tstruct ip6_rthdr *rth;\n\t\tstruct ip6_rthdr0 *rth0;\n\t\tint rthlen;\n\n\t\twhile (1) { /* XXX: should avoid infinite loop explicitly? */\n\t\t\tstruct ip6_ext *eh;\n\n\t\t\tswitch (nxt) {\n\t\t\tcase IPPROTO_HOPOPTS:\n\t\t\tcase IPPROTO_DSTOPTS:\n\t\t\tcase IPPROTO_AH:\n\t\t\t\tif (m->m_len < eoff + sizeof(struct ip6_ext)) {\n\t\t\t\t\tm = m_pullup(m, eoff +\n\t\t\t\t\t    sizeof(struct ip6_ext));\n\t\t\t\t\tif (m == NULL) {\n\t\t\t\t\t\tIP6STAT_INC(ip6s_exthdrtoolong);\n\t\t\t\t\t\t*mp = m;\n\t\t\t\t\t\treturn (-1);\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\teh = (struct ip6_ext *)\n\t\t\t\t    (mtod(m, caddr_t) + eoff);\n\t\t\t\tif (nxt == IPPROTO_AH)\n\t\t\t\t\teoff += (eh->ip6e_len + 2) << 2;\n\t\t\t\telse\n\t\t\t\t\teoff += (eh->ip6e_len + 1) << 3;\n\t\t\t\tnxt = eh->ip6e_nxt;\n\t\t\t\tbreak;\n\t\t\tcase IPPROTO_ROUTING:\n\t\t\t\t/*\n\t\t\t\t * When the erroneous packet contains a\n\t\t\t\t * routing header, we should examine the\n\t\t\t\t * header to determine the final destination.\n\t\t\t\t * Otherwise, we can't properly update\n\t\t\t\t * information that depends on the final\n\t\t\t\t * destination (e.g. path MTU).\n\t\t\t\t */\n\t\t\t\tif (m->m_len < eoff + sizeof(*rth)) {\n\t\t\t\t\tm = m_pullup(m, eoff + sizeof(*rth));\n\t\t\t\t\tif (m == NULL) {\n\t\t\t\t\t\tIP6STAT_INC(ip6s_exthdrtoolong);\n\t\t\t\t\t\t*mp = m;\n\t\t\t\t\t\treturn (-1);\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\trth = (struct ip6_rthdr *)\n\t\t\t\t    (mtod(m, caddr_t) + eoff);\n\t\t\t\trthlen = (rth->ip6r_len + 1) << 3;\n\t\t\t\t/*\n\t\t\t\t * XXX: currently there is no\n\t\t\t\t * officially defined type other\n\t\t\t\t * than type-0.\n\t\t\t\t * Note that if the segment left field\n\t\t\t\t * is 0, all intermediate hops must\n\t\t\t\t * have been\n..."
+        },
+        {
+          "path": "freebsd/netinet6/frag6.c",
+          "symbol": "ip6_deletefraghdr",
+          "line_start": 271,
+          "line_end": 289,
+          "keywords": [
+            "frag",
+            "fragment"
+          ],
+          "evidence_kind": "fragment_check",
+          "text": "int\nip6_deletefraghdr(struct mbuf *m, int offset, int wait __unused)\n{\n\tstruct ip6_hdr *ip6;\n\n\tKASSERT(m->m_len >= offset + sizeof(struct ip6_frag),\n\t    (\"%s: ext headers not contigous in mbuf %p m_len %d >= \"\n\t    \"offset %d + %zu\\n\", __func__, m, m->m_len, offset,\n\t    sizeof(struct ip6_frag)));\n\n\t/* Delete frag6 header. */\n\tip6 = mtod(m, struct ip6_hdr *);\n\tbcopy(ip6, (char *)ip6 + sizeof(struct ip6_frag), offset);\n\tm->m_data += sizeof(struct ip6_frag);\n\tm->m_len -= sizeof(struct ip6_frag);\n\tm->m_flags |= M_FRAGMENTED;\n\n\treturn (0);\n}"
+        },
+        {
+          "path": "freebsd/netinet6/icmp6.c",
+          "symbol": "MBUF_PRIVATE",
+          "line_start": 62,
+          "line_end": 66,
+          "keywords": [],
+          "evidence_kind": "fragment_check",
+          "text": "\n#include <sys/cdefs.h>\n#define\tMBUF_PRIVATE\t/* XXXRW: Optimisation tries to avoid M_EXT mbufs */\n\n#include \"opt_inet.h\""
+        },
+        {
+          "path": "freebsd/netinet6/icmp6.c",
+          "symbol": "icmp6_rediraccept",
+          "line_start": 123,
+          "line_end": 127,
+          "keywords": [
+            "icmp6"
+          ],
+          "evidence_kind": "fragment_check",
+          "text": "#endif /* VIMAGE */\n\nVNET_DEFINE_STATIC(int, icmp6_rediraccept) = 1;\n#define\tV_icmp6_rediraccept\tVNET(icmp6_rediraccept)\nSYSCTL_INT(_net_inet6_icmp6, ICMPV6CTL_REDIRACCEPT, rediraccept,"
+        }
+      ],
+      "counter_refs": [],
+      "absence_refs": [],
+      "evidence_slots": {
+        "fragment_check": "filled",
+        "message_handlers": "filled"
+      },
+      "candidate_id": "CAND-0025",
+      "consistency_guard": {
+        "triggered": false,
+        "reason": "",
+        "category": "none",
+        "schema_conflict": false,
+        "optional_capability": false,
+        "original_final": "review_issue",
+        "adjusted_final": "review_issue"
+      },
+      "normative_strength": "MUST",
+      "optional_capability": false,
+      "audit_status": "review_issue",
+      "reasoning": "根据 evidence_slots 中的 fragment_check 和 message_handlers 槽位填充状态，代码中每个对应消息类型处理函数（icmp6.c、nd6_nbr.c、nd6_rtr.c）都在入口处执行 RFC 6980 要求的 fragment 丢弃操作，证据完整且无相反证据。",
+      "verifier_result": {
+        "status": "rejected",
+        "confidence": 0.95,
+        "notes": "Judge结论的decision字段与mismatch_reason矛盾：decision为'inconsistent'（不一致），但mismatch_reason明确指出实现与规范完全一致。实际代码证据（fragment_check槽位）显示所有ND消息处理函数均检查M_FRAGMENTED并丢弃分片，无任何接受分片的路径。因此Judge结论是误报。",
+        "counter_evidence": "无反证；Judge的decision字段错误本身就是反证。",
+        "evidence_quality": "complete",
+        "passed": false,
+        "needs_human_review": false
+      }
+    }
+  ]
+}
